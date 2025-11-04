@@ -2,7 +2,7 @@
 
 namespace TechnicalTest_Backend.Controllers;
 
-[ApiController]
+
 public class AlertController : Controller
 {
     // GET

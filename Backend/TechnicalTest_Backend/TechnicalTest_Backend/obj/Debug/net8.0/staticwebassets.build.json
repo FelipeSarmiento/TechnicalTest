@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "u62mH+AyQas9zivbSGS6gGsRAFdhJAOhSnaA4LICJ7w=",
-  "Source": "TechnicalTest_Backend",
-  "BasePath": "_content/TechnicalTest_Backend",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"88Lv0E4QmC57IPDWuVhwgr5YeNCTdlgTrFPBuZK6xGk=","Source":"TechnicalTest_Backend","BasePath":"_content/TechnicalTest_Backend","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

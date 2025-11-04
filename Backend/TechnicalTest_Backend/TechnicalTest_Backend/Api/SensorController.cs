@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TechnicalTest_Backend.Domain.Models;
 
 namespace TechnicalTest_Backend.Controllers;
 
-[ApiController]
+[Authorize]
 [Route("/sensor")]
 public class SensorController : ControllerBase
 {
