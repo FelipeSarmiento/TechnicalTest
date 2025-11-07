@@ -69,7 +69,35 @@ namespace TechnicalTest_Backend.Domain.Migrations
                     b.Property<double>("HumidityMax")
                         .HasColumnType("float");
 
-                    b.Property<int?>("SensorId")
+                    b.Property<int>("SensorId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TempMax")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SensorId")
+                        .IsUnique();
+
+                    b.ToTable("configs");
+                });
+
+            modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.ConfigHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("HumidityMax")
+                        .HasColumnType("float");
+
+                    b.Property<int>("SensorId")
                         .HasColumnType("int");
 
                     b.Property<double>("TempMax")
@@ -82,7 +110,7 @@ namespace TechnicalTest_Backend.Domain.Migrations
 
                     b.HasIndex("SensorId");
 
-                    b.ToTable("configs");
+                    b.ToTable("ConfigHistory");
                 });
 
             modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.Sensor", b =>
@@ -92,9 +120,6 @@ namespace TechnicalTest_Backend.Domain.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ConfigId")
-                        .HasColumnType("int");
 
                     b.Property<string>("CurrentStatus")
                         .IsRequired()
@@ -108,8 +133,6 @@ namespace TechnicalTest_Backend.Domain.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ConfigId");
 
                     b.ToTable("sensors");
                 });
@@ -127,25 +150,32 @@ namespace TechnicalTest_Backend.Domain.Migrations
 
             modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.Config", b =>
                 {
-                    b.HasOne("TechnicalTest_Backend.Domain.Models.Sensor", null)
-                        .WithMany("ConfigsHistory")
-                        .HasForeignKey("SensorId");
-                });
-
-            modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.Sensor", b =>
-                {
-                    b.HasOne("TechnicalTest_Backend.Domain.Models.Config", "Config")
-                        .WithMany()
-                        .HasForeignKey("ConfigId")
+                    b.HasOne("TechnicalTest_Backend.Domain.Models.Sensor", "Sensor")
+                        .WithOne("Config")
+                        .HasForeignKey("TechnicalTest_Backend.Domain.Models.Config", "SensorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Config");
+                    b.Navigation("Sensor");
+                });
+
+            modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.ConfigHistory", b =>
+                {
+                    b.HasOne("TechnicalTest_Backend.Domain.Models.Sensor", "Sensor")
+                        .WithMany("ConfigsHistory")
+                        .HasForeignKey("SensorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Sensor");
                 });
 
             modelBuilder.Entity("TechnicalTest_Backend.Domain.Models.Sensor", b =>
                 {
                     b.Navigation("Alerts");
+
+                    b.Navigation("Config")
+                        .IsRequired();
 
                     b.Navigation("ConfigsHistory");
                 });

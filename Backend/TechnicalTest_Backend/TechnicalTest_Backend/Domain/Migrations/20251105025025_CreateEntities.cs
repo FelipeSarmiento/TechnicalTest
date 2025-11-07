@@ -6,11 +6,26 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace TechnicalTest_Backend.Domain.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class CreateEntities : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "sensors",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CurrentStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_sensors", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "alerts",
                 columns: table => new
@@ -27,6 +42,34 @@ namespace TechnicalTest_Backend.Domain.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_alerts", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_alerts_sensors_SensorId",
+                        column: x => x.SensorId,
+                        principalTable: "sensors",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ConfigHistory",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TempMax = table.Column<double>(type: "float", nullable: false),
+                    HumidityMax = table.Column<double>(type: "float", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SensorId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ConfigHistory", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ConfigHistory_sensors_SensorId",
+                        column: x => x.SensorId,
+                        principalTable: "sensors",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -38,31 +81,15 @@ namespace TechnicalTest_Backend.Domain.Migrations
                     TempMax = table.Column<double>(type: "float", nullable: false),
                     HumidityMax = table.Column<double>(type: "float", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    SensorId = table.Column<int>(type: "int", nullable: true)
+                    SensorId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_configs", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "sensors",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ConfigId = table.Column<int>(type: "int", nullable: false),
-                    CurrentStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_sensors", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_sensors_configs_ConfigId",
-                        column: x => x.ConfigId,
-                        principalTable: "configs",
+                        name: "FK_configs_sensors_SensorId",
+                        column: x => x.SensorId,
+                        principalTable: "sensors",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -73,46 +100,31 @@ namespace TechnicalTest_Backend.Domain.Migrations
                 column: "SensorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_configs_SensorId",
-                table: "configs",
+                name: "IX_ConfigHistory_SensorId",
+                table: "ConfigHistory",
                 column: "SensorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_sensors_ConfigId",
-                table: "sensors",
-                column: "ConfigId");
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_alerts_sensors_SensorId",
-                table: "alerts",
-                column: "SensorId",
-                principalTable: "sensors",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_configs_sensors_SensorId",
+                name: "IX_configs_SensorId",
                 table: "configs",
                 column: "SensorId",
-                principalTable: "sensors",
-                principalColumn: "Id");
+                unique: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_configs_sensors_SensorId",
-                table: "configs");
-
             migrationBuilder.DropTable(
                 name: "alerts");
 
             migrationBuilder.DropTable(
-                name: "sensors");
+                name: "ConfigHistory");
 
             migrationBuilder.DropTable(
                 name: "configs");
+
+            migrationBuilder.DropTable(
+                name: "sensors");
         }
     }
 }

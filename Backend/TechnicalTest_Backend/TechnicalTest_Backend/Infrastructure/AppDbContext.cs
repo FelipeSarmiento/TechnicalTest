@@ -20,6 +20,12 @@ public class AppDbContext : DbContext
             .WithOne(a => a.Sensor)
             .HasForeignKey(a => a.SensorId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Sensor>()
+            .HasOne(s => s.Config)
+            .WithOne(c => c.Sensor)
+            .HasForeignKey<Config>(c => c.SensorId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
     
 }
